@@ -11,6 +11,9 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    dt = 0
+    clock = pygame.time.Clock()
+
     while True:
         log_state()
         for event in pygame.event.get():
@@ -18,6 +21,8 @@ def main():
                 return
         screen.fill("black")
         pygame.display.flip()
+        delta = clock.tick(60)
+        dt = delta / 1000
 
 
 if __name__ == "__main__":
